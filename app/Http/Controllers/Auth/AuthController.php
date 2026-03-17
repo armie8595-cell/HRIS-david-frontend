@@ -28,8 +28,17 @@ class AuthController extends Controller
      */
     public function login(LoginRequest $request)
     {
-        $credentials = $request->only('email', 'password');
+        $login     = $request->input('email');
+        $password  = $request->input('password');
         $remember    = $request->boolean('remember');
+
+        $credentials = ['password' => $password];
+
+        if (filter_var($login, FILTER_VALIDATE_EMAIL)) {
+            $credentials['email'] = $login;
+        } else {
+            $credentials['employee_id'] = $login;
+        }
 
         if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();

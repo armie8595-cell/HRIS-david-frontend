@@ -16,18 +16,17 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email'    => ['required', 'email'],
-            'password' => ['required', 'min:8'],
+            'email'    => ['required', 'string'],
+            'password' => ['required', 'min:4'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'email.required'    => 'Please enter your email address.',
-            'email.email'       => 'Please enter a valid email address.',
+            'email.required'    => 'Please enter your account ID or email address.',
             'password.required' => 'Please enter your password.',
-            'password.min'      => 'Password must be at least 8 characters.',
+            'password.min'      => 'Password must be at least 4 characters.',
         ];
     }
 }
